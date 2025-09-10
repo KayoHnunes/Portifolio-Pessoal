@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Kayo Nunes</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="portfolio.png">
+
+  <!-- Fontes Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cor1: #D96C6C;
+      --cor2: #401212;
+      --cor3: #A62E2E;
+      --cor4: #D92B2B;
+      --cor5: #213140;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f7f7f7; line-height: 1.6; padding-top: 70px; }
+    h1, h2, h3 { font-family: 'Montserrat Alternates', sans-serif; }
+
+    header {
+      background: var(--cor2);
+      color: white;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .logo { font-size: 22px; font-weight: bold; }
+    nav { flex: 1; display: flex; justify-content: center; }
+    nav ul { list-style: none; display: flex; gap: 25px; opacity: 0; transform: translateY(-10px); animation: fadeSlide 0.8s ease forwards; }
+    nav a { color: white; text-decoration: none; font-weight: bold; transition: color 0.3s, transform 0.2s; font-size: 15px; position: relative; }
+    nav a:hover { color: var(--cor1); transform: translateY(-3px); }
+    nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0%; height: 2px; background: var(--cor1); transition: width 0.3s ease; }
+    nav a:hover::after { width: 100%; }
+    @keyframes fadeSlide { to { opacity: 1; transform: translateY(0); } }
+
+    section { padding: 60px 20px; max-width: 1000px; margin: auto; }
+    h2 { color: var(--cor5); text-align: center; margin-bottom: 25px; }
+
+    #sobre { text-align: center; }
+    #sobre p { max-width: 700px; margin: 15px auto; font-size: 17px; }
+
+    .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+    .skill { background: white; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.3s; }
+    .skill i { font-size: 40px; color: var(--cor4); margin-bottom: 10px; }
+    .skill:hover { transform: translateY(-5px); }
+
+    .services-list { list-style: none; padding: 0; max-width: 600px; margin: auto; }
+    .services-list li { margin: 10px 0; font-size: 16px; }
+    .services-list i { color: var(--cor3); margin-right: 8px; }
+
+    .grid-projetos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .projeto { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .projeto img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s ease; }
+    .projeto:hover img { transform: scale(1.1); }
+    .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(33,49,64,0.7); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; text-align: center; padding: 10px; }
+    .projeto:hover .overlay { opacity: 1; }
+
+    #frase { background: var(--cor5); color: white; text-align: center; padding: 40px 20px; border-radius: 8px; }
+    #frase blockquote { font-size: 18px; font-style: italic; margin: 0; }
+    #frase cite { display: block; margin-top: 10px; font-size: 14px; opacity: 0.8; }
+
+    form { max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 15px; }
+    form input, form textarea { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+    form button { padding: 12px; border: none; background: var(--cor3); color: white; font-size: 16px; border-radius: 6px; cursor: pointer; transition: background 0.3s; }
+    form button:hover { background: var(--cor1); }
+
+    footer { background: var(--cor2); color: white; text-align: center; padding: 15px; margin-top: 40px; }
+    footer a { color: var(--cor1); text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><i class="fas fa-gamepad"></i> Kayo Nunes</div>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre Mim</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2><i class="fas fa-user"></i> Sobre Mim</h2>
+    <p>Olá! Meu nome é <strong>Kayo Henrique Nunes Carneiro</strong>, tenho 24 anos e sou apaixonado por tecnologia, design e criatividade. Concluí o Ensino Médio, possuo curso técnico em Artes Digitais e atualmente curso Análise e Desenvolvimento de Sistemas.</p>
+    <p>Minhas paixões incluem edição de vídeo, modelagem 3D, impressão 3D e programação web. Meu objetivo é unir criatividade e tecnologia para criar soluções inovadoras e experiências digitais impactantes.</p>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <h2><i class="fas fa-tools"></i> Habilidades</h2>
+    <div class="skills-container">
+      <div class="skill"><i class="fas fa-video"></i><h3>Edição de Vídeo</h3><p>After Effects e Premiere para cortes, animações e efeitos visuais.</p></div>
+      <div class="skill"><i class="fas fa-cube"></i><h3>Modelagem 3D</h3><p>Blender e Maya para modelagem, texturização e animação.</p></div>
+      <div class="skill"><i class="fas fa-print"></i><h3>Impressão 3D</h3><p>Prototipagem e criação de peças físicas personalizadas.</p></div>
+      <div class="skill"><i class="fas fa-code"></i><h3>Programação</h3><p>Projetos em HTML, CSS e JavaScript para desenvolvimento web.</p></div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2><i class="fas fa-briefcase"></i> O que eu faço</h2>
+    <ul class="services-list">
+      <li><i class="fas fa-check-circle"></i> Edição e pós-produção de vídeos</li>
+      <li><i class="fas fa-check-circle"></i> Criação de modelos 3D para jogos e animações</li>
+      <li><i class="fas fa-check-circle"></i> Impressão 3D para protótipos e projetos criativos</li>
+      <li><i class="fas fa-check-circle"></i> Desenvolvimento de sites simples e responsivos</li>
+    </ul>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <h2><i class="fas fa-folder-open"></i> Projetos</h2>
+    <div class="grid-projetos">
+      <div class="projeto">
+        <img src="pexels-paggiarofrancesco-695730.jpg" alt="Edição de Vídeo">
+        <div class="overlay"><h3>Edição de Vídeo</h3><p>Projetos de pós-produção com Premiere e After Effects.</p></div>
+      </div>
+      <div class="projeto">
+        <img src="pexels-bertellifotografia-20877035.jpg" alt="Modelagem 3D">
+        <div class="overlay"><h3>Modelagem 3D</h3><p>Criações com Blender e Maya para animações e design.</p></div>
+      </div>
+      <div class="projeto">
+        <img src="pexels-jakeheinemann-28655002.jpg" alt="Impressão 3D">
+        <div class="overlay"><h3>Impressão 3D</h3><p>Peças e protótipos personalizados produzidos em 3D.</p></div>
+      </div>
+      <div class="projeto">
+        <img src="pexels-markusspiske-1089440.jpg" alt="Programação">
+        <div class="overlay"><h3>Programação</h3><p>Projetos em desenvolvimento web com HTML, CSS e JS.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2><i class="fas fa-envelope"></i> Contato</h2>
+    <form id="formContato">
+      <input type="text" id="nome" placeholder="Seu Nome">
+      <input type="email" id="email" placeholder="Seu E-mail">
+      <textarea id="mensagem" rows="4" placeholder="Sua Mensagem"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+    <p style="text-align:center;margin-top:15px;">
+      <i class="fas fa-at"></i> <a href="mailto:kayohnunes02@gmail.com">EMAIL</a> | 
+      <i class="fas fa-phone"></i> <a href="tel:+5531987009541">TELEFONE</a> <br>
+      <i class="fab fa-instagram"></i> <a href="https://www.instagram.com/kayo_hn/" target="_blank">INSTAGRAM</a> | 
+      <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/kayo-henrique-nunes-carneiro-633923236/" target="_blank">LINKEDIN</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>
+      &copy; 2025 - Portfólio de Kayo Nunes <br>
+      <i class="fas fa-at"></i> <a href="mailto:kayohnunes02@gmail.com">EMAIL</a> | 
+      <i class="fas fa-phone"></i> <a href="tel:+5531987009541">TELEFONE</a> | 
+      <i class="fab fa-instagram"></i> <a href="https://www.instagram.com/kayo_hn/" target="_blank">INSTAGRAM</a> | 
+      <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/kayo-henrique-nunes-carneiro-633923236/" target="_blank">LINKEDIN</a>
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("formContato").addEventListener("submit", function(e){
+      e.preventDefault();
+      let nome = document.getElementById("nome").value.trim();
+      let email = document.getElementById("email").value.trim();
+      if(nome === "" || email === ""){
+        alert("Por favor, preencha nome e e-mail.");
+      } else if(!email.includes("@")){
+        alert("Digite um e-mail válido.");
+      } else {
+        alert("Mensagem enviada com sucesso!");
+      }
+    });
+  </script>
+</body>
+</html>
